@@ -377,10 +377,10 @@ class SpeedAnswerHolder(val holderBinding: ItemSpeedyScoringBinding): RecyclerVi
                 errorTv.visibility = View.GONE
                 answerTv.visibility = View.VISIBLE
                 numberTv.setTextColor(ContextCompat.getColor(viewContext, R.color.gray_800))
-                answerTv.text = "정답 : ${getAnswerStr(problem.answerData)}"
+                answerTv.text = "정답 : ${problem.displayAnswer(problem.answerData)}"
                 if(problem.getResultByScoring() == Result.incorrect) {
                     infoTv.text = if(problem.userAnswer != null) {
-                        "(내 입력 : ${getAnswerStr(problem.userAnswer!!)})"
+                        "(내 입력 : ${problem.displayAnswer(problem.userAnswer!!)})"
                     } else {
                         "(정답 미입력)"
                     }
@@ -389,22 +389,6 @@ class SpeedAnswerHolder(val holderBinding: ItemSpeedyScoringBinding): RecyclerVi
                     infoTv.visibility = View.INVISIBLE
                 }
             }
-        }
-    }
-
-    fun getAnswerStr(answer: String): String {
-        return if(problem.problemType == ProblemType.single)
-            when(answer) {
-                "1" -> "①"
-                "2" -> "②"
-                "3" -> "③"
-                "4" -> "④"
-                else -> "⑤"
-            }
-        else {
-            val prefix = problem.unitPrefix ?: ""
-            val suffix = problem.unitSuffix ?: ""
-            return "${prefix} ${answer}${suffix}".trim()
         }
     }
 

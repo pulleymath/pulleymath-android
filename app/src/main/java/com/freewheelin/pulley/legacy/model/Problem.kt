@@ -186,6 +186,24 @@ open class Problem: Serializable {
             return Result.yet
     }
 
+    fun displayAnswer(answer: String): String {
+        if (answer == UNKNOWN_ANSWER) return answer
+        return if (problemType == ProblemType.single)
+            when (answer) {
+                "1" -> "①"
+                "2" -> "②"
+                "3" -> "③"
+                "4" -> "④"
+                "5" -> "⑤"
+                else -> answer
+            }
+        else {
+            val prefix = unitPrefix ?: ""
+            val suffix = unitSuffix ?: ""
+            "$prefix $answer$suffix".trim()
+        }
+    }
+
     fun isUserAnswerInput(): Boolean {
         return userAnswer != null && userAnswer!!.isNotEmpty()
     }
@@ -286,6 +304,7 @@ open class Problem: Serializable {
     }
 
     companion object {
+        const val UNKNOWN_ANSWER = "모름"
 
         /**
          * 주관식 답안에서 부호('+'/'-')는 보존하면서 숫자 부분만 정규화한다.

@@ -43,6 +43,36 @@ class ProblemTest {
         assertEquals(false, problem.isClear)
         assertEquals(true, problem.isScrap)
     }
+
+    private fun problemOf(rawType: String, prefix: String? = null, suffix: String? = null): Problem =
+        Gson().fromJson<Problem>("""{"problemType": "$rawType"}""", Problem::class.java).apply {
+            unitPrefix = prefix
+            unitSuffix = suffix
+        }
+
+    @Test
+    fun `객관식 답 1~5는 동그라미 숫자로 보여야 한다`() {
+        val problem = problemOf("객관식")
+        assertEquals("①", problem.displayAnswer("1"))
+        assertEquals("④", problem.displayAnswer("4"))
+        assertEquals("⑤", problem.displayAnswer("5"))
+    }
+
+    @Test
+    fun `객관식 모름 답은 글자 그대로 보여야 한다`() {
+        assertEquals("모름", problemOf("객관식").displayAnswer("모름"))
+    }
+
+    @Test
+    fun `주관식 모름 답은 단위 없이 글자 그대로 보여야 한다`() {
+        val problem = problemOf("주관식", prefix = "약", suffix = "cm")
+        assertEquals("모름", problem.displayAnswer("모름"))
+        assertEquals("약 12cm", problem.displayAnswer("12"))
+    }
+
+    @Test
+    fun `선다형 모름 답은 글자 그대로 보여야 한다`() {
+        assertEquals("모름", problemOf("선다형").displayAnswer("모름"))
+        assertEquals("1,3", problemOf("선다형").displayAnswer("1,3"))
+    }
 }
-
-
