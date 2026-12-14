@@ -379,7 +379,7 @@ class SpeedAnswerHolder(val holderBinding: ItemSpeedyScoringBinding): RecyclerVi
                 numberTv.setTextColor(ContextCompat.getColor(viewContext, R.color.gray_800))
                 answerTv.text = "정답 : ${problem.displayAnswer(problem.answerData)}"
                 if(problem.getResultByScoring() == Result.incorrect) {
-                    infoTv.text = if(problem.userAnswer != null) {
+                    infoTv.text = if(problem.isUserAnswerInput()) {
                         "(내 입력 : ${problem.displayAnswer(problem.userAnswer!!)})"
                     } else {
                         "(정답 미입력)"

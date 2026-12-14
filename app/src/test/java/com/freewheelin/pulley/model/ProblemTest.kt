@@ -54,6 +54,8 @@ class ProblemTest {
     fun `객관식 답 1~5는 동그라미 숫자로 보여야 한다`() {
         val problem = problemOf("객관식")
         assertEquals("①", problem.displayAnswer("1"))
+        assertEquals("②", problem.displayAnswer("2"))
+        assertEquals("③", problem.displayAnswer("3"))
         assertEquals("④", problem.displayAnswer("4"))
         assertEquals("⑤", problem.displayAnswer("5"))
     }
@@ -61,6 +63,22 @@ class ProblemTest {
     @Test
     fun `객관식 모름 답은 글자 그대로 보여야 한다`() {
         assertEquals("모름", problemOf("객관식").displayAnswer("모름"))
+    }
+
+    @Test
+    fun `객관식 1~5 밖의 답은 ⑤로 바꾸지 않아야 한다`() {
+        assertEquals("2,4", problemOf("객관식").displayAnswer("2,4"))
+    }
+
+    @Test
+    fun `웹에서 모름으로 채점된 객관식은 오답이고 모름 그대로 보여야 한다`() {
+        val problem = Gson().fromJson<Problem>(
+            """{"problemType": "객관식", "answerData": "3", "userAnswer": "모름", "result": -2}""",
+            Problem::class.java
+        )
+        assertEquals(Result.incorrect, problem.getResultByScoring())
+        assertEquals(true, problem.isScoring())
+        assertEquals("모름", problem.displayAnswer(problem.userAnswer!!))
     }
 
     @Test
